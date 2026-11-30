@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Prices from "./pages/cenovnik";
 import Landing from "./pages/index";
+import { FloatingCallButton } from "./layouts/CallButton";
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
           </Routes>
         </main>
         <Footer />
+        <FloatingCallButton />
       </div>
     </Router>
   );

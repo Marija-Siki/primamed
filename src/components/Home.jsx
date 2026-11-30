@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { fadeIn } from "../variants";
+import { CallButton } from "../layouts/CallButton";
 
 const Home = () => {
   return (
@@ -26,6 +27,9 @@ const Home = () => {
           <p>OSLOBODITE SE BOLA,</p>
           <p>ŽIVITE KVALITETNIJI ŽIVOT.</p>
         </h1>
+        <div className="pt-4">
+          <CallButton />
+        </div>
       </motion.div>
     </div>
   );

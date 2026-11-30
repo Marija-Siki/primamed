@@ -36,14 +36,6 @@ const services = [
     name: "Korektivna gimnastika dece (individualan trening)",
     price: 1500,
   },
-  {
-    name: "Korektivna gimnastika dece (grupni trening)",
-    price: 3500,
-  },
-  {
-    name: "Korektivna gimnastika ODRASLI (grupni trening)",
-    price: 4000,
-  },
   { name: "Dry needling", price: 1500 },
   {
     name: "Dnevni terapijski paket",

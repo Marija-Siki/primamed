@@ -1,6 +1,7 @@
 import Button from "../layouts/Button";
 import React, { useRef, useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
+import { PHONE_DISPLAY, PHONE_HREF } from "../layouts/CallButton";
 
 const Contact = ({ closeForm }) => {
   const form = useRef();
@@ -10,6 +11,8 @@ const Contact = ({ closeForm }) => {
     userPhone: "",
   });
   const [successMessage, setSuccessMessage] = useState("");
+  const [sendError, setSendError] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -37,16 +40,21 @@ const Contact = ({ closeForm }) => {
       !form.current.user_email.value.trim() ||
       !emailPattern.test(form.current.user_email.value)
     ) {
-      newErrors.userEmail = "Email je obavezno polje";
+      newErrors.userEmail = form.current.user_email.value.trim()
+        ? "Unesite ispravnu email adresu"
+        : "Email je obavezno polje";
       isValid = false;
     }
 
-    const phonePattern = /^[0-9]+$/;
-    if (
-      !form.current.user_phone.value.trim() ||
-      !phonePattern.test(form.current.user_phone.value)
-    ) {
+    // Allow common formats: "061 123 4567", "+381 61/123-45-67", "(061) 1234567"...
+    const phoneValue = form.current.user_phone.value.trim();
+    const phonePattern = /^\+?[0-9\s\-/().]+$/;
+    const digitCount = phoneValue.replace(/\D/g, "").length;
+    if (!phoneValue) {
       newErrors.userPhone = "Broj telefona je obavezno polje";
+      isValid = false;
+    } else if (!phonePattern.test(phoneValue) || digitCount < 6) {
+      newErrors.userPhone = "Unesite ispravan broj telefona";
       isValid = false;
     }
 
@@ -57,8 +65,12 @@ const Contact = ({ closeForm }) => {
   const sendEmail = (e) => {
     e.preventDefault();
     setSuccessMessage("");
+    setSendError(false);
+
+    if (sending) return;
 
     if (validate()) {
+      setSending(true);
       emailjs
         .sendForm("service_6aluvig", "template_38svnci", form.current, {
           publicKey: "osDhAz9PU4wxoEcPi",
@@ -72,9 +84,11 @@ const Contact = ({ closeForm }) => {
             form.current.reset();
           },
           (error) => {
-            console.log("FAILED...", error.text);
+            console.log("FAILED...", error?.text || error);
+            setSendError(true);
           }
-        );
+        )
+        .finally(() => setSending(false));
     }
   };
 
@@ -131,9 +145,19 @@ const Contact = ({ closeForm }) => {
               {successMessage}
             </p>
           )}
+          {sendError && (
+            <p className="text-red-500 text-sm text-center">
+              Slanje trenutno nije uspelo. Molimo Vas pozovite nas na{" "}
+              <a href={PHONE_HREF} className="font-semibold underline">
+                {PHONE_DISPLAY}
+              </a>
+              .
+            </p>
+          )}
           <div className="flex gap-5">
-            <Button type="submit" title="Pošalji" />
+            <Button title={sending ? "Slanje..." : "Pošalji"} />
             <button
+              type="button"
               className="bg-backgroundColor text-white px-10 rounded-md active:bg-red-500"
               onClick={() => {
                 closeForm();

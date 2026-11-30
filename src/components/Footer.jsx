@@ -1,4 +1,5 @@
 import { HashLink as Link } from "react-router-hash-link";
+import { PHONE_DISPLAY, PHONE_HREF } from "../layouts/CallButton";
 
 const Footer = () => {
   return (
@@ -37,14 +38,20 @@ const Footer = () => {
               <img className="w-5 h-5 mr-3" src="/icon_mail_.png" alt="email" />
               <span>primamedfizio@gmail.com</span>
             </div>
-            <div className="flex flex-row">
+            <a
+              href={PHONE_HREF}
+              className="flex flex-row items-center w-fit hover:text-hoverColor transition-all"
+              title="Pozovite nas"
+            >
               <img
                 className="w-5 h-5 mr-3"
                 src="/icon_whatsapp_.png"
                 alt="Kontakt telefon"
               />
-              <span>061 119 72 72</span>
-            </div>
+              <span className="underline underline-offset-4">
+                {PHONE_DISPLAY}
+              </span>
+            </a>
             <a
               className="flex flex-row"
               target="_blank"
